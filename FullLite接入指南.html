@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Full / Lite 工程接入指南</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: #fffdf8;
+      --ink: #1c1914;
+      --muted: #5c564c;
+      --line: #d8d0c2;
+      --accent: #b45309;
+      --accent-soft: #f3e0c8;
+      --ok: #3f6b3a;
+      --ok-soft: #e4efe0;
+      --warn: #8a4b12;
+      --warn-soft: #f6e7d4;
+      --info: #2b4c6f;
+      --info-soft: #dce7f2;
+      --code-bg: #1e1b16;
+      --code-fg: #f4ead8;
+      --sidebar: #231f1a;
+      --sidebar-fg: #efe6d6;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      background: var(--sidebar);
+      color: var(--sidebar-fg);
+      padding: 28px 20px 40px;
+    }
+
+    nav .brand {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #c4b49a;
+      margin-bottom: 8px;
+    }
+
+    nav h1 {
+      font-size: 20px;
+      margin: 0 0 6px;
+      font-weight: 650;
+    }
+
+    nav .sub {
+      font-size: 12px;
+      color: #b8aa94;
+      margin-bottom: 22px;
+    }
+
+    nav a {
+      display: block;
+      color: #e8dcc8;
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+
+    nav a:hover,
+    nav a:focus { background: #3a332b; }
+
+    nav .group {
+      margin: 18px 0 8px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8f8370;
+    }
+
+    main {
+      padding: 40px 56px 80px;
+      max-width: 980px;
+    }
+
+    header.hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 36px;
+    }
+
+    header.hero p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #e4c8a0;
+    }
+
+    h2 {
+      margin: 48px 0 12px;
+      font-size: 26px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+    }
+
+    h3 { margin: 28px 0 10px; font-size: 18px; }
+    h4 { margin: 18px 0 8px; font-size: 15px; }
+    p { margin: 10px 0; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin: 14px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .ok { background: var(--ok-soft); border-color: #c5d8bf; }
+    .warn { background: var(--warn-soft); border-color: #e8d0b0; }
+    .info { background: var(--info-soft); border-color: #c5d4e4; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper);
+      margin: 14px 0 20px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: #efe7d8; font-weight: 650; }
+
+    code, kbd {
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 0.92em;
+    }
+
+    p code, li code, td code {
+      background: #efe7d8;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 16px 18px;
+      border-radius: 8px;
+      overflow: auto;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    pre code { background: none; padding: 0; color: inherit; }
+
+    .flow {
+      display: grid;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .flow-5 { grid-template-columns: repeat(5, 1fr); }
+    .flow-6 { grid-template-columns: repeat(6, 1fr); }
+
+    .flow .step {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .flow .step b {
+      display: block;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .seq {
+      border-left: 3px solid var(--accent);
+      margin: 16px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .seq li {
+      position: relative;
+      padding: 10px 0 10px 22px;
+      margin: 0;
+    }
+
+    .seq li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 18px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .seq .t {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 650;
+      letter-spacing: 0.04em;
+    }
+
+    .tree {
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 13px;
+      white-space: pre;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 18px;
+      overflow: auto;
+    }
+
+    .checklist label { display: block; margin: 6px 0; }
+
+    footer {
+      margin-top: 56px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: relative; height: auto; }
+      main { padding: 24px 18px 56px; }
+      .grid-2, .grid-3, .flow-5, .flow-6 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav>
+      <div class="brand">FullLiteDemo</div>
+      <h1>接入指南</h1>
+      <div class="sub">先讲清为什么要有 Lite</div>
+
+      <div class="group">为什么拆</div>
+      <a href="#why">1. 为什么要有 Lite</a>
+      <a href="#compare">2. Full / Lite 对比</a>
+      <a href="#same-api">3. 同一套加载接口</a>
+      <a href="#status">4. 当前工程现状</a>
+
+      <div class="group">准备工作</div>
+      <a href="#prep">5. 准备工作总览</a>
+      <a href="#prep-project">5.1 工程本身</a>
+      <a href="#prep-assets">5.2 Demo 资源</a>
+      <a href="#panel-jump">5.2.1 Panel 跳转</a>
+      <a href="#prep-loader">5.3 资源加载框架</a>
+      <a href="#prep-ab">5.4 AB 打包</a>
+      <a href="#prep-cdn">5.5 一键发布到 CDN</a>
+      <a href="#prep-api">5.6 热更接口预留</a>
+
+      <div class="group">更新时序</div>
+      <a href="#seq">6. 更新流程时序</a>
+      <a href="#seq-boot">6.1 启动检查</a>
+      <a href="#seq-ui">6.1.1 Panel 跳转</a>
+      <a href="#seq-res">6.2 资源热更</a>
+      <a href="#seq-code">6.3 代码热更</a>
+      <a href="#seq-fail">6.4 失败回退</a>
+
+      <div class="group">约定与验收</div>
+      <a href="#folders">7. 目录约定</a>
+      <a href="#ab">8. AB 与清单</a>
+      <a href="#accept">9. 验收清单</a>
+      <a href="#risks">10. 注意点</a>
+
+      <div class="group">补充</div>
+      <a href="#dll">代码 DLL 分发</a>
+    </nav>
+
+    <main>
+      <header class="hero">
+        <h1 style="margin:0;font-size:32px;">Full / Lite 工程接入指南</h1>
+        <p>Lite 不是 Full 的精简拷贝，而是按职能隔离出来的运行时工程。全量工程会越来越大，不是每个角色都需要它；两边必须走同一套资源加载接口。第一期用两个 2D Panel 跳转验证 AB 加载与卸载，不引入 3D 物体。</p>
+        <div class="meta">
+          <span class="chip">Unity 2022.3.37f1</span>
+          <span class="chip">2D Panel 跳转</span>
+          <span class="chip">同一套 IAssetLoader</span>
+          <span class="chip">本地 CDN 一键发布</span>
+          <span class="chip">后续 HybridCLR Demo</span>
+        </div>
+      </header>
+
+      <h2 id="why">1. 为什么要有 Lite</h2>
+      <p>如果全员都在 Full 上工作，短期能跑通，长期会卡住三件事：权限、体量、运行时路径。Lite 就是为这三件事单独拆出来的工程。</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="margin-top:0;">按职能隔离权限</h3>
+          <p>美术、关卡、部分客户端不需要看到全部源资源、全部关卡、全部未公开内容。Lite 只给「能跑游戏、能验加载」所需的最小权限。仓库、分支、机器磁盘都可以按工程切开，而不是靠 Full 里再套一层文件夹权限。</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">全量工程会非常庞大</h3>
+          <p>Full 会堆源 PSD、高模、多套场景、历史 Prefab、Editor 工具。拉仓库、开 Unity、导资源都会越来越慢。Lite 不进源资源，只进壳代码和启动场景，打开成本和包体都压在「运行时真正需要」的那一层。</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">逼出真实加载路径</h3>
+          <p>只在 Full 里把 Prefab 拖进场景，验证的是编辑器引用，不是玩家设备上的 AB 路径。Lite 强制走清单、下载、缓存、LoadAsset。正式包、QA、热更回归都应该在这条路上测。</p>
+        </div>
+      </div>
+
+      <div class="card info">
+        <b>一句话：</b>Full 是生产现场，Lite 是交付现场。生产现场可以很大、很全、按工种开放；交付现场必须小、必须可热更、必须和玩家看到的加载方式一致。
+      </div>
+
+      <h3>谁该用哪套工程</h3>
+      <table>
+        <thead>
+          <tr><th>职能</th><th>默认工程</th><th>原因</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>原画 / 场景 / 角色制作</td>
+            <td>Full</td>
+            <td>要改源资源、调材质、摆 Prefab。不需要 Lite。</td>
+          </tr>
+          <tr>
+            <td>UI 制作 / 面板拼装</td>
+            <td>Full</td>
+            <td>Panel 源 Prefab 只存在于 Full。拼完后由打包推到 CDN。</td>
+          </tr>
+          <tr>
+            <td>客户端业务（日常开发）</td>
+            <td>Lite 为主，必要时开 Full</td>
+            <td>改逻辑、验流程、联调加载，不该被全量资源拖慢。只有要改源 Prefab 结构时才回 Full。</td>
+          </tr>
+          <tr>
+            <td>QA / 热更回归</td>
+            <td>Lite</td>
+            <td>测的是「从 CDN 拉到的东西」，不是 Full 编辑器里的引用。</td>
+          </tr>
+          <tr>
+            <td>打包 / 发布</td>
+            <td>Full 打 AB 并发布，Lite 打安装包</td>
+            <td>资源产物出自 Full，玩家安装包出自 Lite。</td>
+          </tr>
+          <tr>
+            <td>外包 / 合作方</td>
+            <td>按需给 Lite，或给 Full 的子仓库</td>
+            <td>默认不开放全量源资源。这是拆工程最直接的权限收益。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="compare">2. Full / Lite 对比</h2>
+      <table>
+        <thead>
+          <tr><th>维度</th><th>Full 全量工程</th><th>Lite 轻量工程</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>定位</td>
+            <td>资源与内容的生产工程</td>
+            <td>运行时交付工程（玩家安装的是它）</td>
+          </tr>
+          <tr>
+            <td>仓库体量</td>
+            <td>源资源全量，会持续膨胀</td>
+            <td>几乎只有代码、启动场景、少量兜底资源</td>
+          </tr>
+          <tr>
+            <td>打开 / 导入成本</td>
+            <td>高，随资源增长恶化</td>
+            <td>低，和内容体量脱钩</td>
+          </tr>
+          <tr>
+            <td>权限模型</td>
+            <td>内容生产权限，按职能再细分目录</td>
+            <td>运行与验证权限，默认不包含源资源</td>
+          </tr>
+          <tr>
+            <td>资源从哪来</td>
+            <td>Assets 里的源 Prefab / Texture / Panel</td>
+            <td>CDN 上的 AB，经同一套加载接口取出</td>
+          </tr>
+          <tr>
+            <td>开发期怎么跑</td>
+            <td>可以走编辑器直引，方便改完立刻看</td>
+            <td>始终走「清单 → 下载/缓存 → Load」</td>
+          </tr>
+          <tr>
+            <td>出包职责</td>
+            <td>打 AB、写清单、一键发布到 CDN</td>
+            <td>打安装包（壳 + 启动器）</td>
+          </tr>
+          <tr>
+            <td>热更角色</td>
+            <td>产出新 AB / 新热更 DLL</td>
+            <td>启动时检查、下载、切换到新版本</td>
+          </tr>
+          <tr>
+            <td>不该放什么</td>
+            <td>不要把 CDN 缓存、玩家存档放进来</td>
+            <td>不要放业务 Prefab、Panel、源贴图</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card warn">
+        Lite 不是「把 Full 删掉一半资源再另存」。两边可以共享代码约定和加载接口，但 <b>资源所有权只在 Full</b>。Lite 一旦开始往 Assets 里塞业务 Prefab，拆工程的意义就没了。
+      </div>
+
+      <h2 id="same-api">3. 同一套加载接口</h2>
+      <p>Full 和 Lite 的资源获取方式可以不同（编辑器直引 vs 远程 AB），但业务代码看到的必须是同一套接口。否则会出现「Full 里能开的 Panel，Lite 里要换一套写法」，热更和联调都会裂开。</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4 style="margin-top:0;">业务侧只认这个口</h4>
+<pre><code>public interface IAssetLoader
+{
+    IEnumerator Initialize();
+    IEnumerator CheckAndUpdate();
+    T Load&lt;T&gt;(string location) where T : Object;
+    void Unload(string location);
+    string ResVersion { get; }
+}</code></pre>
+          <p style="margin-bottom:0;"><code>location</code> 用逻辑地址，例如 <code>ui/DemoPanel</code>、<code>ui/SecondPanel</code>，不要让业务知道 AB 文件名。</p>
+        </div>
+        <div class="card">
+          <h4 style="margin-top:0;">两套实现，一个入口</h4>
+          <ul>
+            <li><code>EditorAssetLoader</code>：Full 开发期用，按地址映射到 Assets 路径，<code>AssetDatabase</code> 加载。</li>
+            <li><code>BundleAssetLoader</code>：Lite 与 Full 的「AB 验证模式」用，读清单、下 AB、再 LoadAsset。</li>
+            <li>业务 Panel 跳转只依赖 <code>IAssetLoader</code>，启动时注入实现。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card ok">
+        第一期就把接口放进两边都能编译的运行时程序集（或各放一份但签名完全一致）。后续 HybridCLR 热更时，业务代码继续调这个接口，只换 DLL，不换调用方式。
+      </div>
+
+      <h2 id="status">4. 当前工程现状</h2>
+      <p>仓库根目录：<code>E:\UnityProject\TestProject\FullLiteDemo</code></p>
+      <table>
+        <thead>
+          <tr><th>路径</th><th>状态</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>FullProject/</code></td>
+            <td>已存在</td>
+            <td>Unity 2022.3.37f1。已有空目录 <code>Prefabs</code>、<code>Scripts</code>、<code>Textures</code> 和默认 <code>SampleScene</code>。已带 AB / UnityWebRequest 模块。</td>
+          </tr>
+          <tr>
+            <td><code>CDN/</code></td>
+            <td>已存在，空</td>
+            <td>本地远程桶。还没有清单、AB、发布脚本。</td>
+          </tr>
+          <tr>
+            <td><code>LiteProject/</code></td>
+            <td>未创建</td>
+            <td>需要同版本新建，只放壳与加载器。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="prep">5. 准备工作总览</h2>
+      <p>当前要准备的不是「先写热更」，而是把下面 6 块齐套。缺任何一块，Lite 都验证不了拆工程的价值。</p>
+      <table>
+        <thead>
+          <tr><th>#</th><th>事项</th><th>产出</th><th>第一期做到哪</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>工程本身</td>
+            <td>Full 目录整理 + 新建 Lite</td>
+            <td>两套工程能独立打开，版本一致</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Demo 资源</td>
+            <td>2 个 Panel + 1 张公共贴图</td>
+            <td>Full 里能打开并互相跳转</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>资源加载简易框架</td>
+            <td><code>IAssetLoader</code> + 两套实现</td>
+            <td>业务只调接口，能 Load / Unload Panel</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>AB 打包</td>
+            <td>Editor 打包规则与输出</td>
+            <td>按平台打出 3 个包和平台清单</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>模拟一键发布到 CDN</td>
+            <td>发布菜单 / 脚本</td>
+            <td>一次操作写齐 AB、hash、version.json</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>热更接口预留</td>
+            <td>检查 / 更新 / 切换版本的空实现</td>
+            <td>时序写死，HybridCLR 后补实现</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="prep-project">5.1 工程本身</h3>
+      <ul>
+        <li>Full 保持 2022.3.37f1，整理出 <code>Art</code>、<code>Panels</code>、<code>Scripts</code>、<code>Editor</code>。现有 <code>Prefabs</code> 可留空，第一期不用 3D Prefab。</li>
+        <li>同版本新建 <code>LiteProject</code>，产品名 <code>LiteProject</code>。只建 <code>Scenes/Bootstrap</code>、<code>Scripts/Runtime</code>。</li>
+        <li>两边 PlayerSettings 的公司名、包名先统一前缀，避免以后真机缓存目录对不上。</li>
+        <li>约定：源资源禁止提交到 Lite；CDN 禁止放进任一工程的 Assets。</li>
+      </ul>
+
+      <h3 id="prep-assets">5.2 Demo 需要的 Panel / Texture</h3>
+      <p>第一期只做 2D UI，不放 Cube / Sphere。验证点是：Lite 能从 AB 打开首页，再跳到第二个界面，返回时卸掉第二页占用的包。</p>
+      <table>
+        <thead>
+          <tr><th>资源</th><th>类型</th><th>逻辑地址</th><th>所在 AB</th><th>验证点</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>SharedColorTex</code></td>
+            <td>Texture</td>
+            <td><code>tex/SharedColorTex</code></td>
+            <td><code>shared</code></td>
+            <td>两个 Panel 共用的底图 / 按钮图，证明依赖包先就绪</td>
+          </tr>
+          <tr>
+            <td><code>DemoPanel</code></td>
+            <td>UGUI Panel</td>
+            <td><code>ui/DemoPanel</code></td>
+            <td><code>ui_demo</code></td>
+            <td>启动后的首页：显示版本，能跳到第二页</td>
+          </tr>
+          <tr>
+            <td><code>SecondPanel</code></td>
+            <td>UGUI Panel</td>
+            <td><code>ui/SecondPanel</code></td>
+            <td><code>ui_second</code></td>
+            <td>独立 UI 包；打开才加载，返回后卸载</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>制作约定</h4>
+      <ul>
+        <li>Panel 做成 Prefab，不要做成场景。根节点是带 <code>RectTransform</code> 的普通 UI 节点，<b>不要自带 Canvas</b>。</li>
+        <li>Bootstrap 场景提供唯一 Canvas（Screen Space Overlay + CanvasScaler）。打开界面时把 Panel 挂到这个 Canvas 下。</li>
+        <li>第一期用 uGUI 自带 <code>Text</code> / <code>Image</code> / <code>Button</code>，不用 TextMeshPro，避免字体图集和 TMP Shader 另打一套包。</li>
+        <li>两个 Panel 都引用 <code>SharedColorTex</code>（例如顶栏底图），不要把贴图复制进各自目录。</li>
+        <li>界面用颜色和标题区分：首页偏暖色标题「首页」，第二页偏冷色标题「第二页」。改标题或底色后发布，Lite 不重编应能看到变化。</li>
+      </ul>
+
+      <h4 id="panel-jump">5.2.1 Panel 跳转</h4>
+      <p>跳转是 Demo 的主验证，不是附加功能。启动更新（T0–T5）只负责把文件准备好；进业务之后按界面按需把 AB 装进内存。</p>
+      <div class="flow flow-5">
+        <div class="step"><b>01</b>T5 只打开 DemoPanel</div>
+        <div class="step"><b>02</b>点击「打开第二页」</div>
+        <div class="step"><b>03</b>加载 ui_second 并挂上 SecondPanel</div>
+        <div class="step"><b>04</b>隐藏首页，显示第二页</div>
+        <div class="step"><b>05</b>返回：销毁第二页并 Unload</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>界面</th><th>控件</th><th>行为</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="3"><code>DemoPanel</code></td>
+            <td>标题 / 版本文本</td>
+            <td>显示「首页」和当前 <code>ResVersion</code></td>
+          </tr>
+          <tr>
+            <td>公共贴图</td>
+            <td>使用 <code>shared</code> 里的 <code>SharedColorTex</code></td>
+          </tr>
+          <tr>
+            <td>按钮「打开第二页」</td>
+            <td><code>Load("ui/SecondPanel")</code>，实例化后 SetParent 到同一 Canvas；首页 <code>SetActive(false)</code></td>
+          </tr>
+          <tr>
+            <td rowspan="3"><code>SecondPanel</code></td>
+            <td>标题文本</td>
+            <td>显示「第二页」，配色与首页明显不同</td>
+          </tr>
+          <tr>
+            <td>公共贴图</td>
+            <td>同样引用 <code>SharedColorTex</code>，证明跳转后 shared 仍在</td>
+          </tr>
+          <tr>
+            <td>按钮「返回首页」</td>
+            <td>Destroy 第二页实例 → <code>Unload("ui/SecondPanel")</code> → 首页重新 <code>SetActive(true)</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card info">
+        <b>下载和进内存要分开。</b>T4 可以把 <code>ui_second</code> 文件下到本地缓存，避免点按钮时还要等网络。但内存里 T5 只 Load <code>shared</code> + <code>ui_demo</code>。打开第二页才 <code>LoadFromFile</code> <code>ui_second</code>；返回后 <code>Unload(true)</code> 释放该包。这样跳转才能证明加载器在管生命周期。
+      </div>
+
+      <div class="card warn">
+        不要在两个 Panel 之间用场景 <code>LoadScene</code>。Demo 要验的是 AB 里的 UI Prefab，不是场景切换。也不要在 Panel 脚本里写死 <code>Resources.Load</code> 或直接 <code>AssetBundle.LoadFromFile</code>，一律走 <code>IAssetLoader</code>。
+      </div>
+
+      <h4>地址映射（写死即可）</h4>
+      <table>
+        <thead>
+          <tr><th>location</th><th>AB</th><th>包内资源名</th><th>Full 源路径</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>tex/SharedColorTex</code></td>
+            <td><code>shared</code></td>
+            <td><code>SharedColorTex</code></td>
+            <td><code>Assets/Art/SharedColorTex.png</code></td>
+          </tr>
+          <tr>
+            <td><code>ui/DemoPanel</code></td>
+            <td><code>ui_demo</code></td>
+            <td><code>DemoPanel</code></td>
+            <td><code>Assets/Panels/DemoPanel.prefab</code></td>
+          </tr>
+          <tr>
+            <td><code>ui/SecondPanel</code></td>
+            <td><code>ui_second</code></td>
+            <td><code>SecondPanel</code></td>
+            <td><code>Assets/Panels/SecondPanel.prefab</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="prep-loader">5.3 资源加载简易框架</h3>
+      <p>第一期自己写最小框架，不接 YooAsset / Addressables。框架只做四件事：初始化、检查更新、按地址加载、卸载。</p>
+      <table>
+        <thead>
+          <tr><th>模块</th><th>职责</th><th>第一期范围</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>CdnConfig</code></td>
+            <td>Host、平台名、是否强制远程</td>
+            <td>本地 <code>http://127.0.0.1:8080</code></td>
+          </tr>
+          <tr>
+            <td><code>VersionService</code></td>
+            <td>拉 <code>version.json</code> / 平台清单，比本地版本</td>
+            <td>比 <code>appMinVersion</code>、<code>resVersion</code>、<code>hotfixVersion</code></td>
+          </tr>
+          <tr>
+            <td><code>DownloadService</code></td>
+            <td>按 hash 下载缺失文件到 persistentDataPath</td>
+            <td>整文件下载，不做断点</td>
+          </tr>
+          <tr>
+            <td><code>BundleAssetLoader</code></td>
+            <td>按依赖加载 AB，地址映射到资源</td>
+            <td>3 个包：<code>shared</code> / <code>ui_demo</code> / <code>ui_second</code>；按界面 Load / Unload</td>
+          </tr>
+          <tr>
+            <td><code>EditorAssetLoader</code></td>
+            <td>Full 开发期直引</td>
+            <td>同一套 location 映射到 Assets 路径</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="prep-ab">5.4 AB 打包相关</h3>
+      <ul>
+        <li>Full 菜单：<code>FullLite/Build AssetBundles</code>。</li>
+        <li>按当前 <code>BuildTarget</code> 输出到仓库根 <code>CDN/ab/{platform}/</code>。</li>
+        <li>Demo 只打 3 个包：<code>shared</code>、<code>ui_demo</code>、<code>ui_second</code>。两个 UI 包都依赖 <code>shared</code>，彼此不互为依赖。</li>
+        <li>打包用代码里的 <code>AssetBundleBuild[]</code> 按上面映射表收集资源，不要靠 Inspector 手填 AssetBundle Name。</li>
+        <li>打包后计算每个文件的 hash、size，生成平台 <code>manifest.json</code>。</li>
+        <li>资源在包内用资源名；业务侧用逻辑地址。中间用一张静态映射表即可。</li>
+      </ul>
+
+      <h3 id="prep-cdn">5.5 模拟一键发布到 CDN</h3>
+      <p>「发布」在 Demo 里不是上传到公网，而是一次操作把运行时需要的全部远端文件写进 <code>CDN/</code>，并让本地 HTTP 立刻能读到。</p>
+      <div class="flow flow-5">
+        <div class="step"><b>01</b>打当前平台 AB</div>
+        <div class="step"><b>02</b>算 hash / size</div>
+        <div class="step"><b>03</b>写平台 manifest</div>
+        <div class="step"><b>04</b>写根 version.json</div>
+        <div class="step"><b>05</b>拷贝 hotfix 占位（可空）</div>
+      </div>
+      <ul>
+        <li>菜单建议就一个：<code>FullLite/Publish To Local CDN</code>。内部串起打包 + 写清单，不要让人先打 AB 再手拷文件。</li>
+        <li>发布成功后打印本地 HTTP 根地址，例如 <code>http://127.0.0.1:8080/version.json</code>。</li>
+        <li>每次发布至少把 <code>resVersion</code> 加一，或按内容 hash 自动变。Lite 只认清单，不认「文件覆盖了但版本没变」。</li>
+        <li>本地用静态服务把仓库 <code>CDN/</code> 指到 8080。不要用 StreamingAssets 冒充远程。</li>
+      </ul>
+
+      <h3 id="prep-api">5.6 预留代码更新与 AB 更新接口</h3>
+      <p>第一期不接 HybridCLR，但启动器必须按「将来会热更」的顺序留口。业务不要直接 <code>AssetBundle.LoadFromFile</code>，也不要在 Panel 里自己下文件。</p>
+<pre><code>public interface IUpdateService
+{
+    IEnumerator Check();          // 拉远端版本，得出是否要更壳 / 更代码 / 更资源
+    IEnumerator UpdateCode();     // 下载并就绪热更 DLL（第一期空实现）
+    IEnumerator UpdateAssets();   // 下载变更 AB，校验 hash
+    IEnumerator Apply();          // 切换到新版本，之后才允许进业务
+    UpdateDecision Decision { get; }
+}
+
+public class UpdateDecision
+{
+    public bool NeedForceAppUpdate;  // 壳太旧，必须重装
+    public bool NeedCodeUpdate;      // hotfixVersion 变化
+    public bool NeedAssetUpdate;     // resVersion 或某个 AB hash 变化
+}</code></pre>
+      <p>第一期：<code>UpdateCode</code> 直接成功返回；<code>UpdateAssets</code> 走真实 AB 下载。后续 HybridCLR Demo 只填 <code>UpdateCode</code>，不改启动时序。</p>
+
+      <h2 id="seq">6. 更新流程时序</h2>
+      <p>启动之后、进业务之前，顺序是固定的。先判断壳能不能跑，再更新代码，最后更新资源。代码必须先于资源就绪，因为新 AB 上的 Prefab 可能依赖新脚本。</p>
+
+      <div class="flow flow-6">
+        <div class="step"><b>T0</b>启动壳 Bootstrap</div>
+        <div class="step"><b>T1</b>拉 version.json</div>
+        <div class="step"><b>T2</b>检查 appMinVersion</div>
+        <div class="step"><b>T3</b>更新代码 DLL</div>
+        <div class="step"><b>T4</b>更新 AB 资源</div>
+        <div class="step"><b>T5</b>Apply 后进业务</div>
+      </div>
+
+      <h3 id="seq-boot">6.1 启动检查时序</h3>
+      <ol class="seq">
+        <li>
+          <div class="t">T0 · 壳启动</div>
+          只加载 Lite 包内的 Bootstrap、更新 UI、CdnConfig。此时还不能实例化业务 Panel。
+        </li>
+        <li>
+          <div class="t">T1 · 拉取远端版本</div>
+          <code>GET {Host}/version.json</code>。失败则：若本地已有完整缓存，可走离线；否则停在启动页并提示。
+        </li>
+        <li>
+          <div class="t">T2 · 比较壳版本 appMinVersion</div>
+          本地应用版本 &lt; 远端要求 → <code>NeedForceAppUpdate</code>，中止后续更新，提示重装。Demo 第一期只打日志。
+        </li>
+        <li>
+          <div class="t">T3 · 比较 hotfixVersion（代码）</div>
+          有新 DLL 则进入代码更新。第一期该分支为空操作，但判断逻辑要在。
+        </li>
+        <li>
+          <div class="t">T4 · 比较 resVersion / AB hash（资源）</div>
+          拉平台 <code>manifest.json</code>，按文件 hash 下载缺失或变化的 AB。未变化的跳过。
+        </li>
+        <li>
+          <div class="t">T5 · Apply 并进入业务</div>
+          先让热更程序集生效，再 <code>IAssetLoader.Initialize</code>，最后只 <code>Load("ui/DemoPanel")</code>。此时不要预加载 <code>ui_second</code>。Apply 之前禁止业务 Load。
+        </li>
+      </ol>
+
+      <h3 id="seq-ui">6.1.1 进业务后的 Panel 跳转</h3>
+      <p>T5 之后才允许界面跳转。详细控件见 <a href="#panel-jump">5.2.1</a>，这里只固定时序。</p>
+      <ol class="seq">
+        <li>
+          <div class="t">打开首页</div>
+          内存中仅有 <code>shared</code> + <code>ui_demo</code>。<code>DemoPanel</code> 挂在 Bootstrap Canvas 下。
+        </li>
+        <li>
+          <div class="t">打开第二页</div>
+          <code>Load("ui/SecondPanel")</code> 时装入 <code>ui_second</code>（依赖 <code>shared</code> 已在）。首页隐藏，不卸载 <code>ui_demo</code>，返回才快。
+        </li>
+        <li>
+          <div class="t">返回首页</div>
+          销毁 <code>SecondPanel</code> 实例，<code>Unload("ui/SecondPanel")</code> 释放 <code>ui_second</code>。首页重新显示。<code>shared</code> 保持加载，因为首页还在用。
+        </li>
+      </ol>
+
+      <h3 id="seq-res">6.2 资源热更时序（第一期就要跑通）</h3>
+      <ol class="seq">
+        <li>
+          <div class="t">制作</div>
+          在 Full 改 Panel 标题、底色或公共贴图。
+        </li>
+        <li>
+          <div class="t">一键发布</div>
+          <code>Publish To Local CDN</code>：打包 → 写 hash → 提升 <code>resVersion</code> → 覆盖 <code>CDN/</code>。
+        </li>
+        <li>
+          <div class="t">Lite 再启动</div>
+          T1 读到新 <code>resVersion</code>，T4 只下 hash 变化的 AB，T5 用新包打开首页。再跳到第二页，应看到对应 AB 的新内容。
+        </li>
+        <li>
+          <div class="t">验收</div>
+          不重编 Lite，首页或第二页的文案 / 颜色应已变化。这是拆工程是否成立的第一条硬标准。
+        </li>
+      </ol>
+
+      <h3 id="seq-code">6.3 代码热更时序（预留，后续 HybridCLR Demo）</h3>
+      <p>代码热更插在 T3，且必须在 T4 资源更新之前完成加载。新资源如果引用了新类型，DLL 没就绪就会丢脚本。</p>
+      <ol class="seq">
+        <li>
+          <div class="t">制作</div>
+          业务逻辑放在 <code>Game.Hotfix</code> 程序集，不放进壳。
+        </li>
+        <li>
+          <div class="t">发布</div>
+          编译热更 DLL，拷到 <code>CDN/hotfix/</code>，写入 <code>hotfixVersion</code> 与文件 hash。可与 AB 同一次 Publish，但清单字段分开。
+        </li>
+        <li>
+          <div class="t">T3 下载并加载</div>
+          下载 <code>Game.Hotfix.dll.bytes</code> → HybridCLR 加载程序集 → 再往下走 T4。
+        </li>
+        <li>
+          <div class="t">T5 进业务</div>
+          由热更程序集打开 DemoPanel。壳工程不再直接 new 业务类。
+        </li>
+      </ol>
+
+      <div class="card info">
+        <b>为什么代码在资源前面：</b>AB 里的 Prefab 带着脚本类型名。先更资源再更代码，会出现「新 Prefab + 旧类型」的丢脚本窗口。先更代码，旧资源暂时还能跑；两边都更完再 Apply，窗口期最短。
+      </div>
+
+      <h3>6.3.1 后续 HybridCLR 接入边界</h3>
+      <ul>
+        <li>壳程序集：启动、更新、下载、<code>IAssetLoader</code> 接口。进安装包，不热更。</li>
+        <li>热更程序集：DemoPanel / SecondPanel 的跳转逻辑。后续才接到 HybridCLR。</li>
+        <li>第一期两边都可以编译同一份业务代码，但调用链已经按「壳启动 → UpdateService → 再进业务」来写。</li>
+        <li>不在第一期引入 HybridCLR 包，避免和 AB 链路同时排错。</li>
+      </ul>
+
+      <h3 id="seq-fail">6.4 失败与回退</h3>
+      <table>
+        <thead>
+          <tr><th>失败点</th><th>行为</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>T1 拉不到 version.json</td>
+            <td>有完整本地缓存则离线进；否则停在启动页。</td>
+          </tr>
+          <tr>
+            <td>T2 壳版本过低</td>
+            <td>不下载任何热更，提示重装。</td>
+          </tr>
+          <tr>
+            <td>T3 代码下载或加载失败</td>
+            <td>不进入 T4，不进业务。保留旧 DLL，下次重试。</td>
+          </tr>
+          <tr>
+            <td>T4 某个 AB hash 校验失败</td>
+            <td>删除坏文件并重试；超过次数则停在启动页，不 Apply 半套资源。</td>
+          </tr>
+          <tr>
+            <td>T5 Apply 后业务 Load 失败</td>
+            <td>回到启动页，不要用半初始化的界面硬闯。</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>原则：<b>要么整套新版本生效，要么整套停留在旧版本。</b>不允许「新 DLL + 旧缺包」或「新 AB + 旧 DLL」进游戏。</p>
+
+      <h2 id="folders">7. 目录约定</h2>
+      <div class="tree">FullLiteDemo/
+├── CDN/                          本地远程环境（不要进 Unity Assets）
+│   ├── version.json              总版本：壳 / 代码 / 资源
+│   ├── ab/{platform}/            AB + manifest.json
+│   └── hotfix/                   预留 HybridCLR DLL
+├── FullProject/                  全量生产工程
+│   └── Assets/
+│       ├── Art/                  公共贴图 SharedColorTex
+│       ├── Panels/               DemoPanel / SecondPanel
+│       ├── Scripts/              运行时（含 IAssetLoader、跳转）
+│       ├── Editor/               打包 + 一键发布
+│       └── Scenes/               开发调试场景
+└── LiteProject/                  轻量交付工程（待建）
+    └── Assets/
+        ├── Scripts/Runtime/      壳、更新、加载实现
+        ├── Scenes/Bootstrap.unity
+        └── Resources/            仅 CDN 配置与兜底图</div>
+
+      <h2 id="ab">8. AB 与清单</h2>
+      <p>根清单同时带上三种版本，方便时序判断，不必来回猜文件。</p>
+<pre><code>{
+  "appMinVersion": "0.1.0",
+  "hotfixVersion": "0",
+  "resVersion": "1",
+  "platforms": {
+    "standalonewindows64": "ab/standalonewindows64/manifest.json"
+  },
+  "hotfixFiles": []
+}</code></pre>
+      <p>平台清单最小字段：<code>name / file / hash / size / deps</code>。Demo 三个包：<code>shared</code> 无依赖，<code>ui_demo</code> 与 <code>ui_second</code> 都依赖 <code>shared</code>，两个 UI 包互不依赖。</p>
+      <p>后续代码热更只往根清单加：</p>
+<pre><code>"hotfixVersion": "1",
+"hotfixFiles": [
+  { "file": "hotfix/Game.Hotfix.dll.bytes", "hash": "" }
+]</code></pre>
+
+      <h2 id="accept">9. 验收清单</h2>
+      <div class="card">
+        <div class="checklist">
+          <label><input type="checkbox" /> Lite 工程可独立打开，Assets 内没有 DemoPanel / SecondPanel / 源贴图</label>
+          <label><input type="checkbox" /> Full 与 Lite 的业务代码都只通过 <code>IAssetLoader</code> 取资源</label>
+          <label><input type="checkbox" /> Full 一键发布后，<code>CDN/</code> 中 AB、manifest、version.json 齐全且 hash 一致</label>
+          <label><input type="checkbox" /> Lite 经本地 HTTP 打开首页 DemoPanel，能跳到 SecondPanel 并返回</label>
+          <label><input type="checkbox" /> 打开第二页前内存中没有 <code>ui_second</code>；返回后该包已 Unload</label>
+          <label><input type="checkbox" /> 只改某个 Panel 文案或颜色并发布，不重编 Lite，再启动能看到新界面</label>
+          <label><input type="checkbox" /> 启动器按 T0→T5 执行；Apply 前不会实例化业务 Panel</label>
+          <label><input type="checkbox" /> <code>UpdateCode</code> 已留空实现，后续可单独接 HybridCLR</label>
+          <label><input type="checkbox" /> 下载失败时不会 Apply 半套版本</label>
+        </div>
+      </div>
+
+      <h2 id="risks">10. 注意点</h2>
+      <ul>
+        <li><b>脚本丢失。</b>Panel Prefab 上的类型必须在 Lite 启动后的可用程序集里。第一期两边类名一致；HybridCLR 后改由热更 DLL 提供。</li>
+        <li><b>Canvas 只有一份。</b>Panel 不要自带 Canvas，否则跳转后会出现多层缩放或重复 EventSystem。</li>
+        <li><b>不要上 TMP。</b>第一期用 uGUI <code>Text</code>。上了 TMP 就必须把字体、材质、Shader 打进 <code>shared</code>，否则 Lite 里文字空白。</li>
+        <li><b>UI Shader。</b>默认 <code>UI/Default</code> 即可。若 Lite 里 Image 发粉或变黑，把该 Shader 放进 Always Included Shaders 或 <code>shared</code>。</li>
+        <li><b>不要两套地址。</b>Full 直引和 Lite AB 必须共用 location。映射表改一处，两边都跟着走。</li>
+        <li><b>发布必须改版本。</b>只覆盖 AB 不改 <code>resVersion</code> / hash，Lite 会认为没有更新。</li>
+        <li><b>代码与资源不要同一周第一次联调。</b>先用两个 Panel 的 AB 跳转证明拆工程成立，再接 HybridCLR Demo。</li>
+      </ul>
+
+      <div class="card ok">
+        <b>建议落地顺序：</b>工程骨架 → 公共贴图 + 两个 Panel → <code>IAssetLoader</code> 与跳转 → AB 打包 → 一键发布到本地 CDN → Lite 按 T0–T5 打开首页并能跳转。代码热更接口先留着，等这条链路验收后再做 HybridCLR Demo。
+      </div>
+
+      <h2 id="dll">补充 · 代码 DLL 分发</h2>
+      <p>这一节不是第一期必做项，也不改变前面的主流程。它说明：资源和代码可以用同一套「产物隔离」思路。AB 隔离的是源资源，DLL 隔离的是源码。</p>
+
+      <div class="card info">
+        美术不该关心战斗怎么写，合作方不该拿到同步协议源码。他们要的是一份能跑的稳定产物，而不是仓库里正在改的临时提交。
+      </div>
+
+      <h3>和 AB 同一套逻辑</h3>
+      <table>
+        <thead>
+          <tr><th></th><th>资源</th><th>代码</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>生产现场</td>
+            <td>Full 里的 Prefab / Texture / Panel</td>
+            <td>对应模块的 C# 源码仓库</td>
+          </tr>
+          <tr>
+            <td>对外交付</td>
+            <td>打好的 AB</td>
+            <td>编译好的 DLL</td>
+          </tr>
+          <tr>
+            <td>谁不需要源文件</td>
+            <td>QA、日常客户端、部分合作方</td>
+            <td>美术、关卡、以及不负责该模块的程序</td>
+          </tr>
+          <tr>
+            <td>版本单位</td>
+            <td>稳定的 <code>resVersion</code></td>
+            <td>稳定的 <code>hotfixVersion</code> / 模块 DLL 版本</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Lite、美术工程、外包工程可以只引用编译产物：AB 负责表现，DLL 负责逻辑。源码和源资源都不必进这些工程。</p>
+
+      <h3>按稳定版本维护，不要跟临时提交</h3>
+      <p>CDN 上放的应是「可一起工作的一对版本」，而不是每次本地编译都覆盖上去。</p>
+      <ul>
+        <li>开发中的临时提交只留在源码仓库，不发布。</li>
+        <li>发布时同时登记：这份 <code>hotfixVersion</code> 搭配哪份 <code>resVersion</code>。</li>
+        <li>美术、QA、Lite 只拉这对稳定版本。半成品 DLL 配半成品 AB，定位成本最高。</li>
+        <li>回退也按这对版本整套回，不要只回 DLL 或只回 AB。</li>
+      </ul>
+      <div class="card warn">
+        每次临时编译都推到 CDN，风险和「Full 里随手改完就当正式包」是同一类问题。隔离的价值在于：下游消费的是冻结过的产物，不是正在改的工作区。
+      </div>
+
+      <h3>核心模块单独成 DLL，降低泄露面</h3>
+      <p>战斗、同步、反外挂、经济结算这类代码，应独立程序集，不要和 UI、活动、工具脚本打在同一个 DLL 里。</p>
+      <table>
+        <thead>
+          <tr><th>程序集示例</th><th>谁拿得到</th><th>谁拿不到源码</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Game.Runtime</code>（壳、加载、更新）</td>
+            <td>Lite 安装包内</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><code>Game.Hotfix</code>（活动、Panel 逻辑）</td>
+            <td>CDN 热更，相对开放</td>
+            <td>美术不需要这份源码</td>
+          </tr>
+          <tr>
+            <td><code>Game.Battle</code> / <code>Game.Sync</code></td>
+            <td>仅运行时加载；源码只在核心组仓库</td>
+            <td>美术、外包、非核心程序默认都不给</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>下游工程即使要跑战斗表现，也只引用已编译的 <code>Game.Battle.dll</code>。看不到公式、协议和同步细节。这和「Lite 看不到源 Prefab」是同一层权限控制，只是对象从资源换成了代码。</p>
+
+      <h3>和本 Demo 的关系</h3>
+      <ul>
+        <li>第一期仍然只跑通 AB。DLL 分发等 HybridCLR Demo 再做。</li>
+        <li>现在需要定的只有：业务不要焊进壳；核心模块以后按独立程序集切；CDN 按稳定版本对发布，不跟临时构建。</li>
+        <li>启动时序仍是第 6 节的 T0→T5，本章不改那个顺序。</li>
+      </ul>
+
+      <footer>
+        对应当前仓库：已有 FullProject（2022.3.37f1）和空 CDN，尚未创建 LiteProject。第一期做资源链路与更新时序，不实现 HybridCLR。
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
