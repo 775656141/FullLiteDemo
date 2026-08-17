@@ -1,0 +1,19 @@
+{
+  "profileId": "dev-no-art-v1",
+  "version": 1,
+  "description": "程序职能：检出 Full 工程代码与场景，不检出美术源资源目录",
+  "sparseMode": "cone",
+  "paths": [
+    "Config",
+    "tools",
+    "CDN",
+    ".gitignore",
+    "FullLite接入指南.html",
+    "FullProject/ProjectSettings",
+    "FullProject/Packages",
+    "FullProject/Logs",
+    "FullProject/.vsconfig",
+    "FullProject/Assets/Scenes",
+    "FullProject/Assets/Scripts"
+  ]
+}

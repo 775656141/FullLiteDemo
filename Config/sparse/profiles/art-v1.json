@@ -1,0 +1,17 @@
+{
+  "profileId": "art-v1",
+  "version": 1,
+  "description": "美术职能：只检出美术资源目录及打开 FullProject 的最小骨架",
+  "sparseMode": "cone",
+  "paths": [
+    "Config",
+    "tools",
+    ".gitignore",
+    "FullProject/ProjectSettings",
+    "FullProject/Packages",
+    "FullProject/.vsconfig",
+    "FullProject/Assets/Art",
+    "FullProject/Assets/Prefabs",
+    "FullProject/Assets/Textures"
+  ]
+}

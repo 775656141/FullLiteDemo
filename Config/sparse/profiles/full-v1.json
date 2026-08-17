@@ -1,0 +1,7 @@
+{
+  "profileId": "full-v1",
+  "version": 1,
+  "description": "全量检出，关闭 Git sparse-checkout",
+  "sparseMode": "disable",
+  "paths": []
+}
